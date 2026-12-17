@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samara Munize • Especialista em Gestão de Marcas</title>
+
+    <!-- Fontes do Google Fonts:
+         - 'Bodoni Moda' (serifada editorial de alto contraste, próxima da Moodern)
+         - 'Rubik' (fonte secundária oficial da marca)
+         - 'Caveat' (toque manuscrito sutil, próximo da Dreaming Outloud) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Caveat:wght@500;600&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           COMO USAR SUAS FONTES LOCAIS (MOODERN E DREAMING OUTLOUD)
+           Se você tiver os arquivos .woff2 ou .ttf na mesma pasta deste index.html,
+           basta descomentar os blocos abaixo e ajustar o nome do arquivo.
+           ===================================================================== */
+        /*
+        @font-face {
+            font-family: 'Moodern';
+            src: url('Moodern.woff2') format('woff2'),
+                 url('Moodern.ttf') format('truetype');
+            font-weight: 400 700;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Dreaming Outloud';
+            src: url('DreamingOutloud.woff2') format('woff2'),
+                 url('DreamingOutloud.ttf') format('truetype');
+            font-weight: 400 600;
+            font-display: swap;
+        }
+        */
+
+        /* =====================================================================
+           CONFIGURAÇÕES GERAIS E PALETA DE CORES
+           ===================================================================== */
+        :root {
+            --bg-offwhite: #E6E3DF;
+            --surface-warm: #EFECE8;
+            --dark-graphite: #1E1E1E;
+            --accent-terracotta: #9E472A;
+            --border-subtle: rgba(30, 30, 30, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-offwhite);
+            color: var(--dark-graphite);
+            font-family: 'Rubik', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-editorial {
+            font-family: 'Moodern', 'Bodoni Moda', Georgia, serif;
+        }
+
+        .font-creative {
+            font-family: 'Dreaming Outloud', 'Caveat', cursive;
+        }
+
+        /* Animação suave de entrada dos elementos */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.22s; }
+        .delay-3 { animation-delay: 0.34s; }
+        .delay-4 { animation-delay: 0.46s; }
+
+        /* =====================================================================
+           CARDS POP-OUT (OVERFLOW: VISIBLE)
+           Permite que as fotos recortadas em PNG saiam para fora da borda superior
+           ===================================================================== */
+        .popout-card {
+            overflow: visible;
+            border-radius: 22px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 12px 26px -12px rgba(30, 30, 30, 0.18);
+        }
+
+        .popout-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 34px -14px rgba(30, 30, 30, 0.26);
+        }
+
+        /* Container da foto recortada */
+        .popout-media {
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.24));
+        }
+
+        /* Efeito de leve elevação na imagem ao passar o mouse ou tocar */
+        .popout-card:hover .popout-media,
+        .popout-card:active .popout-media {
+            transform: translateY(-6px) scale(1.03);
+        }
+
+        /* Toast de confirmação ao copiar o e-mail */
+        #toast {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-center px-5 py-12 sm:py-16 selection:bg-[#9E472A] selection:text-[#E6E3DF]">
+
+    <!-- Container mobile-first centralizado -->
+    <main class="w-full max-w-[420px] mx-auto flex flex-col items-center">
+
+        <!-- =================================================================
+             1. CABEÇALHO / PERFIL
+             ================================================================= -->
+        <header class="w-full flex flex-col items-center text-center mb-16 animate-fade-up">
+            <!-- Monograma SM (Para usar foto no topo, substitua o <span> por uma tag <img> com rounded-full object-cover) -->
+            <div class="w-16 h-16 rounded-full border-[1.5px] border-[#9E472A]/80 p-1 mb-5 flex items-center justify-center shadow-sm">
+                <div class="w-full h-full rounded-full border border-[#1E1E1E]/20 bg-[#EFECE8] flex items-center justify-center">
+                    <span class="font-editorial text-xl font-semibold tracking-wider text-[#1E1E1E]">SM</span>
+                </div>
+            </div>
+
+            <!-- Nome principal -->
+            <h1 class="font-editorial text-[2.45rem] sm:text-[2.7rem] leading-none font-semibold text-[#1E1E1E] tracking-tight">
+                Samara Munize
+            </h1>
+
+            <!-- Texto de apresentação -->
+            <p class="text-[13px] sm:text-[13.5px] text-[#1E1E1E]/75 font-normal leading-relaxed mt-3 max-w-[330px]">
+                Especialista em Gestão de Marcas | Branding &amp; Identidade Visual
+            </p>
+
+            <!-- Handle discreto -->
+            <div class="flex items-center gap-2 mt-2.5">
+                <span class="text-xs font-medium text-[#9E472A] tracking-wide">@samaramunize</span>
+                <span class="text-[#1E1E1E]/25">•</span>
+                <span class="font-creative text-[1.15rem] leading-none text-[#1E1E1E]/65">links úteis</span>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             2. CARDS POP-OUT PRINCIPAIS
+             Espaçamento vertical generoso (gap-14) para evitar sobreposição das fotos
+             ================================================================= -->
+        <nav class="w-full flex flex-col gap-14" aria-label="Links principais">
+
+            <!-- CARD 1: WHATSAPP (Terracota #9E472A | Foto à esquerda) -->
+            <a href="https://wa.me/5584998203424?text=Ol%C3%A1%2C%20Samara%2C%20vim%20pelo%20link%20da%20bio."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="popout-card animate-fade-up delay-1 relative w-full min-h-[128px] bg-[#9E472A] text-[#E6E3DF] flex items-center justify-end pr-6 pl-[140px] py-5">
+
+                <!-- FOTO POP-OUT DO WHATSAPP:
+                     Salve a sua foto gerada (blusa terracota com celular) como "whatsapp-samara.png"
+                     na mesma pasta deste arquivo index.html -->
+                <div class="popout-media absolute left-2 bottom-0 w-[128px] h-[162px] flex items-end justify-center">
+                    <img src="whatsapp-samara.png"
+                         alt="Samara Munize - WhatsApp"
+                         class="w-full h-full object-contain object-bottom"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+
+                    <!-- Fallback elegante caso a imagem ainda não esteja na pasta -->
+                    <div class="hidden w-[112px] h-[142px] rounded-t-full bg-[#1E1E1E]/20 border border-[#E6E3DF]/30 backdrop-blur-[2px] flex flex-col items-center justify-center text-center px-2 pb-2">
+                        <svg class="w-7 h-7 text-[#E6E3DF]/90 mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                        <span class="text-[9px] uppercase tracking-widest text-[#E6E3DF]/80 font-medium">whatsapp-samara.png</span>
+                    </div>
+                </div>
+
+                <!-- Texto do Card -->
+                <div class="w-full text-right flex flex-col items-end">
+                    <h2 class="font-editorial text-[2.05rem] leading-none font-semibold text-[#E6E3DF] tracking-wide">
+                        WhatsApp
+                    </h2>
+                    <p class="text-xs font-light text-[#E6E3DF]/85 leading-relaxed mt-2 max-w-[185px]">
+                        Vamos conversar sobre o seu projeto
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-[#E6E3DF]/90 mt-3">
+                        Chamar agora
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- CARD 2: LINKEDIN (Grafite #1E1E1E | Foto à direita) -->
+            <a href="https://www.linkedin.com/in/samaramunize"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="popout-card animate-fade-up delay-2 relative w-full min-h-[128px] bg-[#1E1E1E] text-[#E6E3DF] flex items-center justify-start pl-6 pr-[140px] py-5">
+
+                <!-- Texto do Card -->
+                <div class="w-full text-left flex flex-col items-start">
+                    <h2 class="font-editorial text-[2.05rem] leading-none font-semibold text-[#E6E3DF] tracking-wide">
+                        LinkedIn
+                    </h2>
+                    <p class="text-xs font-light text-[#E6E3DF]/75 leading-relaxed mt-2 max-w-[185px]">
+                        Trajetória, estratégia &amp; conexões
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-[#9E472A] mt-3">
+                        Ver perfil
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </div>
+
+                <!-- FOTO POP-OUT DO LINKEDIN:
+                     Salve a sua segunda foto atualizada (blusa canelada grafite decote em V) como "linkedin-samara.png"
+                     na mesma pasta deste arquivo index.html -->
+                <div class="popout-media absolute right-2 bottom-0 w-[128px] h-[162px] flex items-end justify-center">
+                    <img src="linkedin-samara.png"
+                         alt="Samara Munize - LinkedIn"
+                         class="w-full h-full object-contain object-bottom"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+
+                    <!-- Fallback elegante caso a imagem ainda não esteja na pasta -->
+                    <div class="hidden w-[112px] h-[142px] rounded-t-full bg-[#EFECE8]/10 border border-[#E6E3DF]/20 backdrop-blur-[2px] flex flex-col items-center justify-center text-center px-2 pb-2">
+                        <span class="font-editorial text-2xl font-semibold text-[#E6E3DF]/90 leading-none mb-1.5">in</span>
+                        <span class="text-[9px] uppercase tracking-widest text-[#E6E3DF]/70 font-medium">linkedin-samara.png</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CARD 3: BEHANCE (Off-white/Areia #EFECE8 com borda grafite #1E1E1E | Foto à esquerda) -->
+            <a href="https://www.behance.net/samaramunizemkt"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="popout-card animate-fade-up delay-3 relative w-full min-h-[128px] bg-[#EFECE8] text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] flex items-center justify-end pr-6 pl-[140px] py-5">
+
+                <!-- FOTO POP-OUT DO BEHANCE:
+                     Salve a sua foto gerada (blusa grafite gola alta sem mangas) como "behance-samara.png"
+                     na mesma pasta deste arquivo index.html -->
+                <div class="popout-media absolute left-2 bottom-0 w-[128px] h-[162px] flex items-end justify-center">
+                    <img src="behance-samara.png"
+                         alt="Samara Munize - Behance"
+                         class="w-full h-full object-contain object-bottom"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+
+                    <!-- Fallback elegante caso a imagem ainda não esteja na pasta -->
+                    <div class="hidden w-[112px] h-[142px] rounded-t-full bg-[#1E1E1E]/8 border border-[#1E1E1E]/20 backdrop-blur-[2px] flex flex-col items-center justify-center text-center px-2 pb-2">
+                        <span class="font-editorial text-2xl font-semibold text-[#1E1E1E]/85 leading-none mb-1.5">Bē</span>
+                        <span class="text-[9px] uppercase tracking-widest text-[#1E1E1E]/65 font-medium">behance-samara.png</span>
+                    </div>
+                </div>
+
+                <!-- Texto do Card -->
+                <div class="w-full text-right flex flex-col items-end">
+                    <h2 class="font-editorial text-[2.05rem] leading-none font-semibold text-[#1E1E1E] tracking-wide">
+                        Behance
+                    </h2>
+                    <p class="text-xs font-normal text-[#1E1E1E]/70 leading-relaxed mt-2 max-w-[185px]">
+                        Portfólio de branding &amp; identidades
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#9E472A] mt-3">
+                        Explorar projetos
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+
+        </nav>
+
+        <!-- =================================================================
+             3. BOTÃO SECUNDÁRIO: COPIAR E-MAIL
+             ================================================================= -->
+        <div class="w-full mt-10 animate-fade-up delay-4">
+            <button type="button"
+                    onclick="copyEmail()"
+                    class="w-full rounded-full bg-[#EFECE8]/80 hover:bg-[#EFECE8] border border-[#1E1E1E]/15 px-5 py-3.5 flex items-center justify-between transition-all duration-300 shadow-sm hover:shadow group cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-full bg-[#1E1E1E]/5 group-hover:bg-[#9E472A] transition-colors duration-300 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-[#1E1E1E] group-hover:text-[#E6E3DF] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-[13px] text-[#1E1E1E] font-medium truncate">
+                        samaramunize@gmail.com
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] font-medium text-[#9E472A] shrink-0 pl-3">
+                    <span id="copy-label">Copiar</span>
+                    <svg id="copy-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg id="check-icon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+        <!-- =================================================================
+             4. RODAPÉ
+             ================================================================= -->
+        <footer class="w-full flex flex-col items-center mt-12 animate-fade-up delay-4">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-[#1E1E1E]/45">
+                &copy; 2026 Samara Munize
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Toast flutuante de feedback ao copiar o e-mail -->
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         class="fixed bottom-7 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none bg-[#1E1E1E] text-[#E6E3DF] px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-xs tracking-wide z-50 border border-[#E6E3DF]/10">
+        <svg class="w-4 h-4 text-[#9E472A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>E-mail copiado!</span>
+    </div>
+
+    <!-- Script para copiar o e-mail com compatibilidade total em iFrames -->
+    <script>
+        let toastTimeout;
+
+        function copyEmail() {
+            const email = 'samaramunize@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                triggerCopyFeedback();
+            } catch (err) {
+                console.error('Erro ao copiar o e-mail:', err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        function triggerCopyFeedback() {
+            const toast = document.getElementById('toast');
+            const copyIcon = document.getElementById('copy-icon');
+            const checkIcon = document.getElementById('check-icon');
+            const copyLabel = document.getElementById('copy-label');
+
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            copyLabel.textContent = 'Copiado!';
+
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+
+                copyIcon.classList.remove('hidden');
+                checkIcon.classList.add('hidden');
+                copyLabel.textContent = 'Copiar';
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
